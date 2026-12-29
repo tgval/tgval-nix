@@ -13,6 +13,16 @@
   # Networking
   networking.hostName = "${localUser}"; # Override via flake if desired
   networking.networkmanager.enable = true;
+  networking.useDHCP = false;
+  networking.dhcpcd.enable = false;
+  networking.nameservers = [
+	"1.1.1.1"
+        "1.0.0.1"
+        "8.8.8.8"
+        "8.8.4.4"
+        "9.9.9.9"
+	];
+  
 
   # Tuxedo control center flag
   hardware.tuxedo-control-center.enable = "${localUser}" == "tgval-tuxedo";
@@ -54,13 +64,10 @@
         enable = true;
         support32Bit = true;
       };
-      jack.enable = true;
       extraConfig.pipewire."92-low-latency" = {
     	"context.properties" = {
       		"default.clock.rate" = 44000;
-      		"default.clock.quantum" = 64;
-      		"default.clock.min-quantum" = 64;
-      		"default.clock.max-quantum" = 128;
+      		"default.clock.quantum" = 80;
       };
   };
   };

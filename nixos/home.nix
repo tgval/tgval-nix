@@ -15,6 +15,7 @@
     xz
     unzip
     p7zip
+    rar
 
     # utils
     ripgrep # recursively searches directories for a regex pattern
@@ -70,7 +71,6 @@
     thunderbird
     vscode
     helix
-    helix-gpt
     conan
     cmake
     terminator
@@ -82,27 +82,29 @@
     poetry
     plantuml
     plantuml-server
-    wineWowPackages.yabridge
+    wineWow64Packages.yabridge
     yabridge
     yabridgectl
     reaper
     drive
     rsync
-    mullvad
-    protonvpn-gui
+    mullvad-vpn
+    proton-vpn
     x11docker
-    xorg.xhost
+    xhost
     dive
     rclone
-    nixfmt-rfc-style
+    nixfmt
     clang
     libgcc
-    gemini-cli
+    antigravity-cli
     nextcloud-client
     gnumake
     dxvk.out
     pam
     pipewire
+    qbittorrent
+    manga-tui
   ];
 
   # basic configuration of git, please change to your own
@@ -242,5 +244,5 @@
   # You can update home Manager without changing this value. See
   # the home Manager release notes for a list of state version
   # changes in each release.
-  home.stateVersion = "25.11";
+  home.stateVersion = "26.11";
 }

@@ -2,16 +2,16 @@
   description = "NixOS multi-machine configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-master.url = "github:nixos/nixpkgs/master";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    firefox-addons = {
-      url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
+    nur = {
+      url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -34,7 +34,7 @@
     nixpkgs,
     nixpkgs-master,
     home-manager,
-    firefox-addons,
+    nur,
     nix-vscode-extensions,
     nixos-hardware,
     tuxedo-nixos,
@@ -46,7 +46,10 @@
     pkgs = import nixpkgs {
       inherit system;
       config.allowUnfree = true;
-      overlays = [nix-vscode-extensions.overlays.default];
+      overlays = [
+        nix-vscode-extensions.overlays.default
+        nur.overlays.default
+      ];
     };
 
     pkgs-master = import nixpkgs-master {
@@ -55,7 +58,7 @@
     };
 
     # Build firefox-addons once for all machines
-    firefox-addons-allowUnfree = pkgs.callPackage firefox-addons {};
+    firefox-addons-allowUnfree = pkgs.nur.repos.rycee.firefox-addons;
 
     # Function to create a nixosSystem per machine
     mkMachine = {
@@ -68,6 +71,7 @@
         modules =
           [
             ./configuration.nix
+
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -79,7 +83,7 @@
             hwModule
           ]
           ++ extraModules;
-        specialArgs = { localUser = username;};
+        specialArgs = {localUser = username;};
       };
   in {
     nixosConfigurations = {
